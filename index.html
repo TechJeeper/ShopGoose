@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>SHOP GOOSE // Tamagotchi Pet</title>
+  <meta name="description" content="Raise a Shop Goose in a classic pocket egg. Honk, weld, and get in the way. Saves in your browser." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect fill='%23f4efe4' width='64' height='64' rx='10'/><ellipse cx='32' cy='38' rx='16' ry='12' fill='%23f4f0e6'/><circle cx='42' cy='24' r='8' fill='%23f4f0e6'/><path d='M48 24 L58 26 L48 30 Z' fill='%23e07a2f'/><circle cx='45' cy='22' r='1.4' fill='%23111'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=Black+Ops+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/egg.css" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <div class="workshop" id="workshop">
+    <div class="bay-lights"></div>
+    <div class="floor-stain"></div>
+    <div class="sparks" id="sparks" aria-hidden="true"></div>
+
+    <header class="overhead">
+      <p class="overhead-tag">VIRTUAL SHOP GOOSE</p>
+      <p class="overhead-sub">NORTH IDAHO • NOT A PLUMBING COMPANY • POCKET GOOSE EDITION</p>
+    </header>
+
+    <div class="tama-stage">
+      <div class="tama" id="tama-device" data-theme="day">
+        <div class="keychain" aria-hidden="true">
+          <div class="keychain-ring"></div>
+          <div class="keychain-tab"></div>
+        </div>
+
+        <div class="tama-shell">
+          <div class="shell-speckles"></div>
+          <div class="shell-shine"></div>
+
+          <div class="brand-plate">
+            <span class="brand-name">SHOP GOOSE</span>
+            <span class="brand-sub">POCKET PET EDITION</span>
+          </div>
+
+          <div class="shell-stickers">
+            <button class="sticker s-goose" type="button" data-egg="goose" aria-label="Honk">🪿</button>
+          </div>
+
+          <div class="screen-bezel">
+            <div class="screen-window">
+              <div class="lcd-tint" id="lcd-tint"></div>
+              <div class="scanlines"></div>
+              <div class="screen-glare"></div>
+
+              <div class="device" id="app">
+                <div class="lcd" id="lcd">
+
+                  <section class="panel" id="panel-boot">
+                    <p class="boot-brand">POCKET PET 1996</p>
+                    <p class="boot-title">SHOP<br />GOOSE</p>
+                    <p class="boot-line" id="boot-status">PRESS B TO WAKE</p>
+                    <button class="lcd-btn primary" id="btn-clock-in" type="button">WAKE UP</button>
+                    <p class="boot-hint">Saves to this browser. Goose remembers.</p>
+                  </section>
+
+                  <section class="panel hidden" id="panel-hatch">
+                    <p class="tiny">INCOMING SHOP MAIL</p>
+                    <div class="hatch-egg" id="hatch-egg" aria-hidden="true">
+                      <div class="hatch-egg-stamp">HONK</div>
+                    </div>
+                    <label class="name-field">
+                      NAME THE GOOSE
+                      <input id="goose-name-input" maxlength="14" spellcheck="false" placeholder="SHOP GOOSE" />
+                    </label>
+                    <button class="lcd-btn primary" id="btn-hatch" type="button">CRACK THE EGG</button>
+                    <p class="boot-hint">Something inside is already honking.</p>
+                  </section>
+
+                  <section class="panel hidden" id="panel-play">
+                    <header class="hud-top">
+                      <div>
+                        <p class="hud-name" id="hud-name">SHOP GOOSE</p>
+                        <p class="hud-stage" id="hud-stage">GOSLING</p>
+                      </div>
+                      <div class="hud-right">
+                        <p id="hud-day">DAY 1</p>
+                        <p id="hud-clock">SHOP 08:00</p>
+                      </div>
+                    </header>
+
+                    <div class="scene" id="scene">
+                      <div class="shop-wall"></div>
+                      <div class="rack"></div>
+                      <div class="barbie" id="prop-barbie" title="Barbie Jeep"></div>
+                      <div class="cart" id="prop-cart" title="World's fastest shopping cart"></div>
+                      <div class="chopper" id="prop-chopper" title="Monster Chopper"></div>
+                      <div class="table"></div>
+                      <div class="mess" id="mess"></div>
+                      <div class="sally" id="sally" hidden></div>
+                      <div class="goose-wrap" id="goose-wrap">
+                        <svg class="goose" id="goose" viewBox="0 0 120 110" aria-label="Shop Goose">
+                          <ellipse class="g-shadow" cx="58" cy="98" rx="28" ry="6" />
+                          <g class="g-body">
+                            <ellipse cx="52" cy="72" rx="26" ry="20" />
+                            <path class="g-wing" d="M38 68 q-18 8 -8 22 q18 -4 22 -16 z" />
+                            <path class="g-neck" d="M66 60 q18 -22 28 -8 q-2 14 -16 16 z" />
+                            <ellipse class="g-head" cx="96" cy="42" rx="14" ry="12" />
+                            <path class="g-beak" d="M108 42 l16 2 l-16 6 z" />
+                            <circle class="g-eye" cx="100" cy="39" r="2.1" />
+                            <circle class="g-eye-sleep hidden" cx="100" cy="39" r="2.1" />
+                            <ellipse class="g-foot l" cx="42" cy="94" rx="7" ry="3.2" />
+                            <ellipse class="g-foot r" cx="62" cy="94" rx="7" ry="3.2" />
+                            <g class="g-chain hidden" id="g-chain">
+                              <path d="M70 58 q12 10 22 2" />
+                              <circle cx="78" cy="66" r="2.2" />
+                              <circle cx="86" cy="68" r="2.2" />
+                              <circle cx="94" cy="64" r="2.2" />
+                            </g>
+                            <g class="g-lid hidden" id="g-lid">
+                              <rect x="86" y="28" width="22" height="10" rx="2" />
+                              <rect x="90" y="31" width="14" height="5" rx="1" />
+                            </g>
+                          </g>
+                        </svg>
+                        <div class="zzz hidden" id="zzz">Z</div>
+                      </div>
+                      <div class="speech hidden" id="speech">HONK</div>
+                      <div class="weld-flash" id="weld-flash"></div>
+                    </div>
+
+                    <div class="meters" id="meters">
+                      <div class="meter" data-stat="hunger"><span>FEED</span><div class="bar"><i id="bar-hunger"></i></div></div>
+                      <div class="meter" data-stat="mood"><span>MOOD</span><div class="bar"><i id="bar-mood"></i></div></div>
+                      <div class="meter" data-stat="energy"><span>NAP</span><div class="bar"><i id="bar-energy"></i></div></div>
+                      <div class="meter" data-stat="chaos"><span>CHAOS</span><div class="bar chaos"><i id="bar-chaos"></i></div></div>
+                      <div class="meter" data-stat="grind"><span>GRIND</span><div class="bar grind"><i id="bar-grind"></i></div></div>
+                    </div>
+
+                    <p class="ticker" id="ticker">Waiting on the next bad idea...</p>
+                  </section>
+
+                  <section class="panel hidden" id="panel-runaway">
+                    <p class="tiny">MISSING FROM THE BAY</p>
+                    <p class="boot-title runaway">GONE<br />FERAL</p>
+                    <p class="boot-line" id="runaway-copy">Shop Goose wandered into places you can't even walk.</p>
+                    <button class="lcd-btn primary" id="btn-lure" type="button">HONK THEM HOME</button>
+                  </section>
+
+                  <section class="panel hidden" id="panel-codex">
+                    <p class="tiny">SHOP LORE CODEX</p>
+                    <ul class="codex" id="codex-list"></ul>
+                    <button class="lcd-btn" id="btn-codex-back" type="button">BACK TO BAY</button>
+                  </section>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pad hidden" id="action-pad">
+            <button type="button" data-act="feed">FEED</button>
+            <button type="button" data-act="honk">HONK</button>
+            <button type="button" data-act="weld">WELD</button>
+            <button type="button" data-act="nap">NAP</button>
+            <button type="button" data-act="chain">CHAIN</button>
+            <button type="button" data-act="hose">HOSE</button>
+          </div>
+
+          <div class="tama-buttons">
+            <button class="tama-btn btn-a" id="btn-a" type="button" title="Honk">A</button>
+            <button class="tama-btn btn-b" id="btn-b" type="button" title="Feed / Wake">B</button>
+            <button class="tama-btn btn-c" id="btn-c" type="button" title="Cycle theme. Shift-click for Keyboard Engineer mode.">C</button>
+          </div>
+
+          <p class="serial" id="serial" title="Hold to factory reset">SG-1996 • IDAHO</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bench">
+      <button type="button" id="btn-codex">LORE CODEX</button>
+      <button type="button" id="btn-mute">SOUND ON</button>
+      <span id="theme-label">DAY MODE</span>
+      <span id="save-pill">LOCAL SAVE READY</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/lore.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
